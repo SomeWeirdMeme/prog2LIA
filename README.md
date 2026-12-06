@@ -1,31 +1,53 @@
-# prog2LIA - College Course & Workload Management System
+# College Course and Workload Management System
 
-Extension of the Assignment 2/3 employee system (Employee, FacultyMember, etc.)
-with courses, teaching assignments, workload reports, text-file storage and a Swing GUI.
+By Anthony O'Sullivan, Programming 2
 
-## Open in IntelliJ
-1. File > Open > select the `prog2LIA` folder.
-2. Mark `src` as Sources Root and `test` as Test Sources Root (right-click > Mark Directory as).
-3. Add JUnit 5 to the module if IntelliJ offers it (Alt+Enter on `@Test`).
-4. Run `Main` for the console driver, or run `CollegeGUI` for the window.
+## What this is
 
-## Command line
-    javac -d out src/*.java
-    java -cp out Main          (driver)
-    java -cp out CollegeGUI    (GUI)
+This is the next step after my Assignment 3 college employee project. The college wanted a way to keep track of its courses, decide which teachers cover which courses, and see how busy each teacher is. So I kept the whole employee system from before and built the course side on top of it. It runs as a small Java Swing window, and everything it knows can be saved to plain text files and loaded back the next time it opens.
 
-Data files are read from and written to the `data` folder, so run from the project root.
+In the window you can add and remove courses, look one up by its code, and give a teacher some weekly hours in a course for a given term. The program checks every request before it changes anything. A course can't be added twice, a teacher can't be put on the same course twice in the same term, the hours have to make sense for the course, and nobody can be given more than they're allowed to teach. Full-time faculty top out at 18 hours a week and part-time faculty at 9. If something is wrong, you get a message that says what, and nothing gets half saved. Only faculty can teach, so managers from the employee list are turned away.
 
-## File formats
-    # Courses: type,code,title,department,hours,capacity
-    LECTURE,420-SN1-RE,Programming in Science,CST,3,30
-    # Assignments: employeeId,courseCode,hours,semester
-    E101,420-SN1-RE,3,Fall 2026
+There are also three reports. One shows each teacher's courses, hours, limit and hours left. One shows each course and who is teaching it. One shows each department's number of courses and total teaching hours.
 
-## How a bad line is handled
-Lines that are blank or start with `#` are ignored. Any other line that has the wrong
-number of fields, a non-numeric number, an unknown type, an unknown employee, a
-non-faculty employee, a missing course, a duplicate, or breaks a business rule is
-skipped. It is counted and reported in the load message, and loading continues
-with the next line. A missing file is reported and treated as empty.
-Courses are loaded before assignments.
+## Before you start
+
+You need a recent Java JDK (anything from 17 up works) and IntelliJ IDEA. Community edition is fine. For the tests you also need JUnit 5, which IntelliJ will offer to add for you.
+
+The project expects to be run from its main folder, because the saved files live in the data folder next to the code. If you open the folder in IntelliJ, that is already how it works.
+
+A bit of background on how things fit together. The employee classes are the ones from Assignment 3 and I didn't redo them. The only change is that faculty members now say how many hours they can teach. The window itself holds no rules. It only reads what you typed and passes it to a separate class that does the checking, which is also what the tests and the console demo use.
+
+## Opening it in IntelliJ
+
+Choose Open, pick the prog2LIA folder, and let it load. Right click the src folder and mark it as Sources Root, then do the same for the test folder as Test Sources Root. If IntelliJ underlines the test code in red, click on the problem and choose the option to add JUnit 5 to the project.
+
+## Trying it out in the Swing window
+
+Run the file called CollegeGUI. A window opens, and the line at the very bottom tells you what happened when it loaded the saved files. With the sample data that should say three courses and two assignments came in.
+
+The top of the window has three rows of controls. The first row is for courses. Pick Lecture or Lab, fill in the code, title, department, weekly hours and capacity, and press Add Course. The big text area in the middle shows results and the line at the bottom shows a short message, either a confirmation or the reason something was refused. The same row has buttons to remove a course, search by code and list all courses.
+
+The second row is for teaching. Type an employee ID such as E001 for Alice, a course code, the hours and the term, then press Assign. Remove Assignment undoes it. The other two buttons show every course for the employee in the box, or every teacher for the course in the box.
+
+The third row has the three reports, the course list shown again, and the Save and Load buttons.
+
+A good way to see it all working is to try the things that should fail. Add a course whose code already exists. Add one with zero hours. Assign E002, who is part-time, enough hours to go over nine and watch it get refused. Try assigning E003, who is a manager, and see that it isn't allowed. Try removing a course that has a teacher on it. Then remove the teacher and try again. Then open the workload report and check that the numbers match what you did.
+
+To check saving, press Save, close the window, run it again, and see that your changes are still there.
+
+## Running the tests
+
+Right click the test file and choose Run. There are twelve tests covering the course rules, the assignment rules and limits, the reports, the recursive course list, and saving and loading, including broken lines and a missing file. All twelve should pass.
+
+There is also a file called Main that runs a short console demo of the same things without opening the window. It prints what was accepted and what was turned down and why.
+
+## About the saved files
+
+Courses and assignments are saved in two simple text files in the data folder, one record per line with the parts separated by commas. A line starting with a hash mark is a comment and is ignored, and so are blank lines. Assignments only store the employee's ID, and the program finds the real teacher in the employee list when it loads. That is why courses are always loaded first.
+
+If a line is broken, it gets skipped and loading carries on with the rest. That covers a wrong number of parts, hours that aren't a number, an unknown course or employee, an employee who isn't faculty, a duplicate, or anything that breaks a rule. The loading message tells you how many lines were loaded and how many were skipped. If a file is missing, the program says so and starts empty instead of crashing.
+
+## What's in the folder
+
+The src folder has the code, test has the unit tests, and data has the two sample files. The design folder has the class diagram, my Assignment 3 diagram for comparison, and the pseudocode for assigning a teacher and loading assignments. The contribution statement is in its own file.
