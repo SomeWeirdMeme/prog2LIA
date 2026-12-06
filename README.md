@@ -12,11 +12,11 @@ There are also three reports. One shows each teacher's courses, hours, limit and
 
 ## Before you start
 
-You need a recent Java JDK (anything from 17 up works) and IntelliJ IDEA. Community edition is fine. For the tests you also need JUnit 5, which IntelliJ will offer to add for you.
+You need a recent Java JDK and IntelliJ IDEA. For the tests you also need JUnit 5, which IntelliJ will offer for you.
 
-The project expects to be run from its main folder, because the saved files live in the data folder next to the code. If you open the folder in IntelliJ, that is already how it works.
+The project expects to be run from its main folder.
 
-A bit of background on how things fit together. The employee classes are the ones from Assignment 3 and I didn't redo them. The only change is that faculty members now say how many hours they can teach. The window itself holds no rules. It only reads what you typed and passes it to a separate class that does the checking, which is also what the tests and the console demo use.
+The employee classes are the ones from Assignment 3 and I didn't redo them. The only change is that faculty members now say how many hours they can teach. The window itself holds no rules. It only reads what you typed and passes it to a separate class that does the checking, which is also what the tests and the console demo use.
 
 ## Opening it in IntelliJ
 
