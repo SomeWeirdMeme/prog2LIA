@@ -1,0 +1,197 @@
+import java.awt.BorderLayout;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.GridLayout;
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
+import javax.swing.JTextField;
+import javax.swing.SwingUtilities;
+
+/** Swing window. Listeners only collect input, call CollegeCourseSystem, and show the result. */
+public class CollegeGUI extends JFrame {
+    private static final String COURSE_FILE = "data/courses.txt";
+    private static final String ASSIGNMENT_FILE = "data/assignments.txt";
+
+    private final CollegeCourseSystem system;
+    private final CourseFileManager files = new CourseFileManager();
+
+    private final JComboBox<String> typeBox = new JComboBox<>(new String[]{"Lecture", "Lab"});
+    private final JTextField codeField = new JTextField(8);
+    private final JTextField titleField = new JTextField(12);
+    private final JTextField deptField = new JTextField(6);
+    private final JTextField hoursField = new JTextField(3);
+    private final JTextField capacityField = new JTextField(3);
+
+    private final JTextField empIdField = new JTextField(6);
+    private final JTextField asgCodeField = new JTextField(8);
+    private final JTextField asgHoursField = new JTextField(3);
+    private final JTextField semesterField = new JTextField("Fall 2026", 8);
+
+    private final JTextArea output = new JTextArea(18, 60);
+    private final JLabel status = new JLabel("Ready.");
+
+    public CollegeGUI(CollegeCourseSystem system) {
+        super("College Course & Workload Management");
+        this.system = system;
+        buildLayout();
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        pack();
+        setLocationRelativeTo(null);
+    }
+
+    private void buildLayout() {
+        JPanel coursePanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        coursePanel.add(new JLabel("Course:"));
+        coursePanel.add(typeBox);
+        coursePanel.add(new JLabel("Code"));
+        coursePanel.add(codeField);
+        coursePanel.add(new JLabel("Title"));
+        coursePanel.add(titleField);
+        coursePanel.add(new JLabel("Dept"));
+        coursePanel.add(deptField);
+        coursePanel.add(new JLabel("Hours"));
+        coursePanel.add(hoursField);
+        coursePanel.add(new JLabel("Capacity"));
+        coursePanel.add(capacityField);
+        JButton addCourse = new JButton("Add Course");
+        JButton removeCourse = new JButton("Remove Course");
+        JButton searchCourse = new JButton("Search Code");
+        JButton listCourses = new JButton("List Courses");
+        coursePanel.add(addCourse);
+        coursePanel.add(removeCourse);
+        coursePanel.add(searchCourse);
+        coursePanel.add(listCourses);
+
+        JPanel assignPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        assignPanel.add(new JLabel("Assignment:"));
+        assignPanel.add(new JLabel("Employee ID"));
+        assignPanel.add(empIdField);
+        assignPanel.add(new JLabel("Course code"));
+        assignPanel.add(asgCodeField);
+        assignPanel.add(new JLabel("Hours"));
+        assignPanel.add(asgHoursField);
+        assignPanel.add(new JLabel("Semester"));
+        assignPanel.add(semesterField);
+        JButton assign = new JButton("Assign");
+        JButton unassign = new JButton("Remove Assignment");
+        JButton facultyCourses = new JButton("Courses of Faculty");
+        JButton courseFaculty = new JButton("Faculty of Course");
+        assignPanel.add(assign);
+        assignPanel.add(unassign);
+        assignPanel.add(facultyCourses);
+        assignPanel.add(courseFaculty);
+
+        JPanel reportPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        JButton workload = new JButton("Workload Report");
+        JButton courseReport = new JButton("Course Report");
+        JButton deptSummary = new JButton("Department Summary");
+        JButton recursive = new JButton("Recursive Course Display");
+        JButton save = new JButton("Save Data");
+        JButton load = new JButton("Load Data");
+        reportPanel.add(workload);
+        reportPanel.add(courseReport);
+        reportPanel.add(deptSummary);
+        reportPanel.add(recursive);
+        reportPanel.add(save);
+        reportPanel.add(load);
+
+        JPanel top = new JPanel(new GridLayout(3, 1));
+        top.add(coursePanel);
+        top.add(assignPanel);
+        top.add(reportPanel);
+
+        output.setEditable(false);
+        output.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 13));
+
+        add(top, BorderLayout.NORTH);
+        add(new JScrollPane(output), BorderLayout.CENTER);
+        add(status, BorderLayout.SOUTH);
+
+        addCourse.addActionListener(e -> run(() -> {
+            system.addCourse((String) typeBox.getSelectedItem(), codeField.getText(), titleField.getText(),
+                    deptField.getText(), hoursField.getText(), capacityField.getText());
+            return "Course " + codeField.getText().trim() + " added.";
+        }));
+        removeCourse.addActionListener(e -> run(() ->
+                system.removeCourse(codeField.getText()) ? "Course removed." : "No such course."));
+        searchCourse.addActionListener(e -> run(() -> {
+            Course c = system.findCourse(codeField.getText());
+            if (c != null) {
+                output.setText(c + "\n");
+            }
+            return c != null ? "Course found." : "No such course.";
+        }));
+        listCourses.addActionListener(e -> run(() -> {
+            output.setText(system.displayCourses());
+            return "Course list shown.";
+        }));
+        assign.addActionListener(e -> run(() -> {
+            system.assignFaculty(empIdField.getText(), asgCodeField.getText(),
+                    asgHoursField.getText(), semesterField.getText());
+            return "Assigned " + empIdField.getText().trim() + " to " + asgCodeField.getText().trim() + ".";
+        }));
+        unassign.addActionListener(e -> run(() -> {
+            system.removeAssignment(empIdField.getText(), asgCodeField.getText(), semesterField.getText());
+            return "Assignment removed.";
+        }));
+        facultyCourses.addActionListener(e -> run(() -> {
+            output.setText(system.displayCoursesForFaculty(empIdField.getText()));
+            return "Shown.";
+        }));
+        courseFaculty.addActionListener(e -> run(() -> {
+            output.setText(system.displayFacultyForCourse(asgCodeField.getText()));
+            return "Shown.";
+        }));
+        workload.addActionListener(e -> run(() -> {
+            output.setText(system.generateFacultyWorkloadReport());
+            return "Workload report shown.";
+        }));
+        courseReport.addActionListener(e -> run(() -> {
+            output.setText(system.generateCourseAssignmentReport());
+            return "Course report shown.";
+        }));
+        deptSummary.addActionListener(e -> run(() -> {
+            output.setText(system.generateDepartmentSummary());
+            return "Department summary shown.";
+        }));
+        recursive.addActionListener(e -> run(() -> {
+            output.setText(system.displayCourses());
+            return "Recursive display shown.";
+        }));
+        save.addActionListener(e -> run(() ->
+                files.saveCourses(system, COURSE_FILE) + " | " + files.saveAssignments(system, ASSIGNMENT_FILE)));
+        load.addActionListener(e -> run(() -> loadAll()));
+    }
+
+    /** Loads courses first, then assignments, as the file format requires. */
+    private String loadAll() {
+        return files.loadCourses(system, COURSE_FILE) + " " + files.loadAssignments(system, ASSIGNMENT_FILE);
+    }
+
+    private interface Action {
+        String perform();
+    }
+
+    /** Runs one operation and shows its message, or the error text if a rule was broken. */
+    private void run(Action action) {
+        try {
+            status.setText(action.perform());
+        } catch (InvalidCourseException | InvalidTeachingAssignmentException ex) {
+            status.setText("Error: " + ex.getMessage());
+        }
+    }
+
+    public static void main(String[] args) {
+        CollegeCourseSystem system = new CollegeCourseSystem(Main.createSampleEmployees());
+        SwingUtilities.invokeLater(() -> {
+            CollegeGUI gui = new CollegeGUI(system);
+            gui.status.setText(gui.loadAll());
+            gui.setVisible(true);
+        });
+    }
+}
