@@ -12,7 +12,7 @@ There are also three reports. One shows each teacher's courses, hours, limit and
 
 ## Before you start
 
-You need a recent Java JDK and IntelliJ IDEA. For the tests you also need JUnit 5, which IntelliJ will offer for you.
+You need a recent Java JDK and IntelliJ IDEA. For the tests you also need JUnit 5.
 
 The project expects to be run from its main folder.
 
