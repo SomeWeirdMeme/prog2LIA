@@ -1,10 +1,10 @@
 # College Course and Workload Management System
 
-By Anthony O'Sullivan, Programming 2
+By Jordan Jay, Megh Patel, Alexandra Di Lorio and Anthony O'Sullivan, Programming 2
 
 ## What this is
 
-This is the next step after my Assignment 3 college employee project. The college wanted a way to keep track of its courses, decide which teachers cover which courses, and see how busy each teacher is. So I kept the whole employee system from before and built the course side on top of it. It runs as a small Java Swing window, and everything it knows can be saved to plain text files and loaded back the next time it opens.
+This is the next step after our Assignment 3 college employee project. The college wanted a way to keep track of its courses, decide which teachers cover which courses, and see how busy each teacher is. So we kept the whole employee system from before and built the course side on top of it. It runs as a small Java Swing window, and everything it knows can be saved to plain text files and loaded back the next time it opens.
 
 In the window you can add and remove courses, look one up by its code, and give a teacher some weekly hours in a course for a given term. The program checks every request before it changes anything. A course can't be added twice, a teacher can't be put on the same course twice in the same term, the hours have to make sense for the course, and nobody can be given more than they're allowed to teach. Full-time faculty top out at 18 hours a week and part-time faculty at 9. If something is wrong, you get a message that says what, and nothing gets half saved. Only faculty can teach, so managers from the employee list are turned away.
 
@@ -16,7 +16,7 @@ You need a recent Java JDK and IntelliJ IDEA. For the tests you also need JUnit 
 
 The project expects to be run from its main folder.
 
-The employee classes are the ones from Assignment 3 and I didn't redo them. The only change is that faculty members now say how many hours they can teach. The window itself holds no rules. It only reads what you typed and passes it to a separate class that does the checking, which is also what the tests and the console demo use.
+The employee classes are the ones from Assignment 3 and we didn't redo them. The only change is that faculty members now say how many hours they can teach. The window itself holds no rules. It only reads what you typed and passes it to a separate class that does the checking, which is also what the tests and the console demo use.
 
 ## Opening it in IntelliJ
 
@@ -50,4 +50,4 @@ If a line is broken, it gets skipped and loading carries on with the rest. That 
 
 ## What's in the folder
 
-The src folder has the code, test has the unit tests, and data has the two sample files. The design folder has the class diagram, my Assignment 3 diagram for comparison, and the pseudocode for assigning a teacher and loading assignments. The contribution statement is in its own file.
+The src folder has the code, test has the unit tests, and data has the two sample files. The design folder has the class diagram, our Assignment 3 diagram for comparison, and the pseudocode for assigning a teacher and loading assignments. The contribution statement is in its own file.
