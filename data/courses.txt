@@ -1,0 +1,4 @@
+# Courses: type,code,title,department,hours,capacity
+LECTURE,420-SN1-RE,Programming in Science,CST,3,30
+LAB,420-PR2-RE,Programming Lab,CST,2,24
+LECTURE,201-NYA-05,Calculus I,MATH,4,35
