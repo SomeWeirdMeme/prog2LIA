@@ -188,6 +188,19 @@ public class CollegeCourseSystem {
         return null;
     }
 
+    /** Lists every faculty member with the ID to type in the assignment box. */
+    public String displayFaculty() {
+        StringBuilder sb = new StringBuilder("Faculty you can assign (type the ID):\n");
+        for (Employee e : employeeSystem.getEmployees()) {
+            if (e instanceof FacultyMember) {
+                sb.append("  ").append(e.getEmployeeId()).append("  ").append(e.getName())
+                        .append("  (max ").append(((FacultyMember) e).getMaximumTeachingHours())
+                        .append(" h/week)\n");
+            }
+        }
+        return sb.toString();
+    }
+
     public String displayCoursesForFaculty(String employeeId) {
         FacultyMember faculty = findFaculty(employeeId);
         StringBuilder sb = new StringBuilder("Courses for " + faculty.getName() + ":\n");

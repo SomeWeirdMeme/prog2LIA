@@ -69,7 +69,7 @@ public class CollegeGUI extends JFrame {
 
         JPanel assignPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
         assignPanel.add(new JLabel("Assignment:"));
-        assignPanel.add(new JLabel("Employee ID"));
+        assignPanel.add(new JLabel("Faculty ID (like E001)"));
         assignPanel.add(empIdField);
         assignPanel.add(new JLabel("Course code"));
         assignPanel.add(asgCodeField);
@@ -87,12 +87,14 @@ public class CollegeGUI extends JFrame {
         assignPanel.add(courseFaculty);
 
         JPanel reportPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        JButton listFaculty = new JButton("List Faculty");
         JButton workload = new JButton("Workload Report");
         JButton courseReport = new JButton("Course Report");
         JButton deptSummary = new JButton("Department Summary");
         JButton recursive = new JButton("Recursive Course Display");
         JButton save = new JButton("Save Data");
         JButton load = new JButton("Load Data");
+        reportPanel.add(listFaculty);
         reportPanel.add(workload);
         reportPanel.add(courseReport);
         reportPanel.add(deptSummary);
@@ -147,6 +149,10 @@ public class CollegeGUI extends JFrame {
             output.setText(system.displayFacultyForCourse(asgCodeField.getText()));
             return "Shown.";
         }));
+        listFaculty.addActionListener(e -> run(() -> {
+            output.setText(system.displayFaculty());
+            return "Faculty list shown.";
+        }));
         workload.addActionListener(e -> run(() -> {
             output.setText(system.generateFacultyWorkloadReport());
             return "Workload report shown.";
@@ -191,6 +197,7 @@ public class CollegeGUI extends JFrame {
         SwingUtilities.invokeLater(() -> {
             CollegeGUI gui = new CollegeGUI(system);
             gui.status.setText(gui.loadAll());
+            gui.output.setText(system.displayFaculty());
             gui.setVisible(true);
         });
     }
