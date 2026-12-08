@@ -1,4 +1,4 @@
-/** Links one faculty member to one course for one semester. */
+/** Connects one teacher to one course for one semester. */
 public class TeachingAssignment {
     private final FacultyMember faculty;
     private final Course course;

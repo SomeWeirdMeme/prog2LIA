@@ -12,7 +12,7 @@ import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
 
-/** Swing window. Listeners only collect input, call CollegeCourseSystem, and show the result. */
+/** The window. The buttons only read the boxes, call CollegeCourseSystem, and show the result. */
 public class CollegeGUI extends JFrame {
     private static final String COURSE_FILE = "courses.csv";
     private static final String ASSIGNMENT_FILE = "assignments.csv";
@@ -177,10 +177,10 @@ public class CollegeGUI extends JFrame {
         }));
     }
 
-    // Ideas: an Add Faculty row (ID, name, Full or Part, department) that calls a system method,
-    // or a button that shows generateFacultyWorkloadReport(semester) for the semester typed in.
+    // Ideas: an Add Faculty row (ID, name, Full or Part, department) that calls a method in the system,
+    // or a button that shows the workload report for the semester typed in.
 
-    /** Loads courses first, then assignments, as the file format requires. */
+    /** Loads courses first and then assignments, because assignments need the courses. */
     private String loadAll() {
         return files.loadCourses(system, COURSE_FILE) + "\n" + files.loadAssignments(system, ASSIGNMENT_FILE) + "\n";
     }
@@ -189,7 +189,7 @@ public class CollegeGUI extends JFrame {
         String perform();
     }
 
-    /** Runs one operation and shows its message, or the error text if a rule was broken. */
+    /** Runs one action and shows its message, or the error if a rule was broken. */
     private void run(Action action) {
         try {
             status.setText(action.perform());

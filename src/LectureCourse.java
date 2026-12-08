@@ -1,4 +1,4 @@
-/** A classroom lecture course. */
+/** A lecture course. */
 public class LectureCourse extends Course {
 
     public LectureCourse(String code, String title, String department, int hours, int capacity) {

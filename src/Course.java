@@ -1,4 +1,4 @@
-/** A course offered by a department. Always a lecture or a lab, never a plain Course. */
+/** A course in a department. It is always a lecture or a lab. */
 public abstract class Course {
     private final String courseCode;
     private final String title;

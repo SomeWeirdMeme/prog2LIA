@@ -2,8 +2,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 
 /**
- * Business logic for courses, teaching assignments and reports.
- * Nothing in here touches Swing, so it can be tested or called from any class.
+ * All the rules for courses, assignments and reports.
+ * There is no window code here, so Main, the tests or the window can all use it.
  */
 public class CollegeCourseSystem {
     private final CollegeEmployeeSystem employeeSystem;
@@ -16,7 +16,7 @@ public class CollegeCourseSystem {
 
     // ---------- courses ----------
 
-    /** Adds a course. Throws if the code is already used. */
+    /** Adds a course. Gives an error if the code is already used. */
     public boolean addCourse(Course course) {
         if (course == null) {
             throw new InvalidCourseException("Course is required.");
@@ -27,7 +27,7 @@ public class CollegeCourseSystem {
         return courses.add(course);
     }
 
-    /** Overload for the GUI and file loader: takes raw text, then parses and validates it here. */
+    /** Same method, but takes plain text from the window or a file and checks it here. */
     public boolean addCourse(String type, String code, String title, String department,
                              String hoursText, String capacityText) {
         int hours = parsePositive(hoursText, "Weekly hours");
@@ -55,7 +55,7 @@ public class CollegeCourseSystem {
         return null;
     }
 
-    /** Removes a course. False if it does not exist; throws if it still has assignments. */
+    /** Removes a course. Returns false if it is not found. Gives an error if it still has a teacher. */
     public boolean removeCourse(String code) {
         Course course = findCourse(code);
         if (course == null) {
@@ -74,7 +74,7 @@ public class CollegeCourseSystem {
         return new ArrayList<>(courses);
     }
 
-    /** Recursive course listing; the private helper walks the list by index. */
+    /** Lists the courses using recursion. The private method below moves along the list by index. */
     public String displayCourses() {
         if (courses.isEmpty()) {
             return "No courses.\n";
@@ -91,12 +91,12 @@ public class CollegeCourseSystem {
 
     // ---------- assignments ----------
 
-    // Common spots for a hidden bug in this method and getAssignedHours:
-    // - the limit check must use > (not >=), and the course hours check must also use >
-    // - the semester must be part of the hour total and of the duplicate check
-    // - every check has to come before the final assignments.add, never after
+    // Places to look if there is a bug here or in getAssignedHours:
+    // - the limit check should use > and not >=, and the course hours check should use > too
+    // - the semester must be part of the hours total and the duplicate check
+    // - every check must come before the last line that adds the assignment
 
-    /** Assigns a faculty member to a course. Every check runs before the list is changed. */
+    /** Gives a teacher a course. All the checks happen before anything is added. */
     public boolean assignFaculty(FacultyMember faculty, Course course, int hours, String semester) {
         if (faculty == null || course == null) {
             throw new InvalidTeachingAssignmentException("Faculty member and course are required.");
@@ -118,10 +118,10 @@ public class CollegeCourseSystem {
             throw new InvalidTeachingAssignmentException(faculty.getName() + " is already assigned to "
                     + course.getCourseCode() + " in " + semester.trim() + ".");
         }
-        // Possible extra rules would go here, before the list is changed:
-        // - limit of 3 courses a semester: count this teacher's assignments, throw if already 3
+        // Extra rules could go here, before anything is added:
+        // - at most 3 courses a semester: count this teacher's assignments and give an error at 3
         // - same department only: compare faculty.getDepartment() with course.getDepartment()
-        // - course hour cap: add up hours for this course and semester, throw if over its weekly hours
+        // - course hour limit: add up the hours for this course and semester and give an error if over its weekly hours
         TeachingEligible eligible = faculty;
         int currentHours = getAssignedHours(faculty, semester);
         if (currentHours + hours > eligible.getMaximumTeachingHours()) {
@@ -132,7 +132,7 @@ public class CollegeCourseSystem {
         return assignments.add(new TeachingAssignment(faculty, course, hours, semester));
     }
 
-    /** Overload for the GUI and file loader: finds the employee and course from text. */
+    /** Same method, but takes plain text and finds the teacher and course by ID and code. */
     public boolean assignFaculty(String employeeId, String courseCode, String hoursText, String semester) {
         FacultyMember faculty = findFaculty(employeeId);
         Course course = findCourse(courseCode);
@@ -175,7 +175,7 @@ public class CollegeCourseSystem {
         return new ArrayList<>(assignments);
     }
 
-    /** True if this exact teacher, course and semester is already assigned. Never throws. */
+    /** True if this teacher already has this course in this semester. Never gives an error. */
     public boolean isAlreadyAssigned(String employeeId, String courseCode, String semester) {
         Employee employee = employeeSystem.getEmployeeById(employeeId == null ? "" : employeeId.trim());
         Course course = findCourse(courseCode);
@@ -183,7 +183,7 @@ public class CollegeCourseSystem {
                 && findAssignment((FacultyMember) employee, course, semester) != null;
     }
 
-    /** Looks an employee up by ID and makes sure it is faculty. */
+    /** Finds an employee by ID and checks they are a teacher. */
     private FacultyMember findFaculty(String employeeId) {
         Employee employee = employeeSystem.getEmployeeById(employeeId == null ? "" : employeeId.trim());
         if (employee == null) {
@@ -205,7 +205,7 @@ public class CollegeCourseSystem {
         return null;
     }
 
-    /** Lists every faculty member with the ID to type in the assignment box. */
+    /** Lists every teacher with the ID to type in the assignment box. */
     public String displayFaculty() {
         StringBuilder sb = new StringBuilder("Faculty you can assign (type the ID):\n");
         for (Employee e : employeeSystem.getEmployees()) {
@@ -253,7 +253,7 @@ public class CollegeCourseSystem {
 
     // ---------- reports ----------
 
-    /** Workload report for every semester that has an assignment. */
+    /** Workload report for every semester that has at least one assignment. */
     public String generateFacultyWorkloadReport() {
         ArrayList<String> semesters = new ArrayList<>();
         for (TeachingAssignment a : assignments) {
@@ -361,14 +361,14 @@ public class CollegeCourseSystem {
         return value;
     }
 
-    // Other ideas that fit in this class:
-    // - addFaculty(id, name, type, department): check the ID is new, build a Full or Part time object
-    // - updateAssignmentHours: remove the old one, call assignFaculty again, put the old one back if it fails
-    // - removeFaculty: refuse while the teacher has assignments, then use removeEmployee
-    // - removeAssignmentsForSemester: loop backwards so removing does not skip items
-    // - unassigned courses report, courses by department, faculty sorted by free hours
-    // - suggestFaculty(courseCode, semester): list teachers whose free hours (limit minus getAssignedHours)
-    //   cover the course hours and who are not already on it
-    // - recursive totalCapacity(index) with the same shape as displayCourses
-    // - history: add a line to an ArrayList<String> after each successful add or remove
+    // Other ideas for this class:
+    // - addFaculty(id, name, type, department): check the ID is new, then make a full or part time teacher
+    // - updateAssignmentHours: remove the old one, assign again, and put the old one back if it fails
+    // - removeFaculty: do not allow it while the teacher still has assignments, then use removeEmployee
+    // - removeAssignmentsForSemester: loop from the end so no items get skipped
+    // - report of courses with no teacher, courses by department, teachers sorted by free hours
+    // - suggestFaculty(courseCode, semester): teachers with enough free hours (limit minus getAssignedHours)
+    //   who are not already on the course
+    // - recursive totalCapacity(index), built the same way as displayCourses
+    // - history: add a line to an ArrayList<String> after each add or remove
 }

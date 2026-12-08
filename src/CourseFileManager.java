@@ -7,9 +7,9 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 /**
- * Reads and writes course and assignment records as comma-separated text.
- * A bad line is skipped and reported with its line number and reason, then loading carries on.
- * Blank lines, lines starting with #, and a header row are ignored. Extra columns are ignored.
+ * Reads and saves courses and assignments in comma separated files.
+ * A bad line is skipped and the reason is shown with its line number.
+ * Blank lines, # lines, the header row and extra columns are ignored.
  */
 public class CourseFileManager {
     private static final int MAX_REASONS_SHOWN = 8;
@@ -44,7 +44,7 @@ public class CourseFileManager {
         }
     }
 
-    /** Loads courses. Courses already in the system count as "already there", not as errors. */
+    /** Loads courses. A course that is already there is counted, not treated as an error. */
     public String loadCourses(CollegeCourseSystem system, String path) {
         int loaded = 0;
         int already = 0;
@@ -77,7 +77,7 @@ public class CourseFileManager {
         return summary("Courses", path, loaded, already, problems);
     }
 
-    /** Loads assignments. Call this after loadCourses, since each line points at a course. */
+    /** Loads assignments. Do this after loadCourses because each line needs a course. */
     public String loadAssignments(CollegeCourseSystem system, String path) {
         int loaded = 0;
         int already = 0;

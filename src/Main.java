@@ -1,7 +1,7 @@
-/** Console driver that walks through the main features without opening the GUI. */
+/** Runs the main features in the console, without the window. */
 public class Main {
 
-    /** The Assignment 3 sample employees (E101 to E104). */
+    /** The sample employees from Assignment 3 (E101 to E104). */
     public static CollegeEmployeeSystem createSampleEmployees() {
         CollegeEmployeeSystem employees = new CollegeEmployeeSystem();
         employees.addEmployee(new FullTimeFaculty("E101", "Alice", 50000, "Engineering", "PhD", 4000));

@@ -1,4 +1,4 @@
-/** Contract for anyone who can be given teaching hours. */
+/** Anyone who can teach has to say their maximum hours. */
 public interface TeachingEligible {
     int getMaximumTeachingHours();
 }

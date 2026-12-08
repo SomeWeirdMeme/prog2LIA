@@ -31,7 +31,7 @@ public class FullTimeFaculty extends FacultyMember implements BonusEligible {
 
     @Override
     public int getMaximumTeachingHours() {
-        // Change this number to change the limit. A new faculty type just returns its own number.
+        // Change this number to change the limit. A new type of teacher just returns its own number.
         return 18;
     }
 

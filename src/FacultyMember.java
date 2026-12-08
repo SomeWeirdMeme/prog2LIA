@@ -1,4 +1,4 @@
-/** Teaching staff. Every faculty type must say how many hours it may teach per week. */
+/** A teacher. Each type of teacher says how many hours they can teach each week. */
 public abstract class FacultyMember extends Employee implements TeachingEligible {
     private String qualification;
 
