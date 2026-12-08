@@ -91,6 +91,11 @@ public class CollegeCourseSystem {
 
     // ---------- assignments ----------
 
+    // Common spots for a hidden bug in this method and getAssignedHours:
+    // - the limit check must use > (not >=), and the course hours check must also use >
+    // - the semester must be part of the hour total and of the duplicate check
+    // - every check has to come before the final assignments.add, never after
+
     /** Assigns a faculty member to a course. Every check runs before the list is changed. */
     public boolean assignFaculty(FacultyMember faculty, Course course, int hours, String semester) {
         if (faculty == null || course == null) {
@@ -354,6 +359,8 @@ public class CollegeCourseSystem {
     // - removeFaculty: refuse while the teacher has assignments, then use removeEmployee
     // - removeAssignmentsForSemester: loop backwards so removing does not skip items
     // - unassigned courses report, courses by department, faculty sorted by free hours
+    // - suggestFaculty(courseCode, semester): list teachers whose free hours (limit minus getAssignedHours)
+    //   cover the course hours and who are not already on it
     // - recursive totalCapacity(index) with the same shape as displayCourses
     // - history: add a line to an ArrayList<String> after each successful add or remove
 }
