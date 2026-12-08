@@ -174,6 +174,9 @@ public class CollegeGUI extends JFrame {
         load.addActionListener(e -> run(() -> loadAll()));
     }
 
+    // Ideas: an Add Faculty row (ID, name, Full or Part, department) that calls a system method,
+    // or a button that shows generateFacultyWorkloadReport(semester) for the semester typed in.
+
     /** Loads courses first, then assignments, as the file format requires. */
     private String loadAll() {
         return files.loadCourses(system, COURSE_FILE) + " " + files.loadAssignments(system, ASSIGNMENT_FILE);

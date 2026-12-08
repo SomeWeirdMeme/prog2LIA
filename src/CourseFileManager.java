@@ -53,6 +53,7 @@ public class CourseFileManager {
                 }
                 String[] f = line.split(",");
                 try {
+                    // To add a column (like room), accept both lengths here so older files still load
                     if (f.length != 6) {
                         throw new InvalidCourseException("wrong number of fields");
                     }

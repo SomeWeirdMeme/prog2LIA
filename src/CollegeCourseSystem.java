@@ -113,6 +113,10 @@ public class CollegeCourseSystem {
             throw new InvalidTeachingAssignmentException(faculty.getName() + " is already assigned to "
                     + course.getCourseCode() + " in " + semester.trim() + ".");
         }
+        // Possible extra rules would go here, before the list is changed:
+        // - limit of 3 courses a semester: count this teacher's assignments, throw if already 3
+        // - same department only: compare faculty.getDepartment() with course.getDepartment()
+        // - course hour cap: add up hours for this course and semester, throw if over its weekly hours
         TeachingEligible eligible = faculty;
         int currentHours = getAssignedHours(faculty, semester);
         if (currentHours + hours > eligible.getMaximumTeachingHours()) {
@@ -343,4 +347,13 @@ public class CollegeCourseSystem {
         }
         return value;
     }
+
+    // Other ideas that fit in this class:
+    // - addFaculty(id, name, type, department): check the ID is new, build a Full or Part time object
+    // - updateAssignmentHours: remove the old one, call assignFaculty again, put the old one back if it fails
+    // - removeFaculty: refuse while the teacher has assignments, then use removeEmployee
+    // - removeAssignmentsForSemester: loop backwards so removing does not skip items
+    // - unassigned courses report, courses by department, faculty sorted by free hours
+    // - recursive totalCapacity(index) with the same shape as displayCourses
+    // - history: add a line to an ArrayList<String> after each successful add or remove
 }
