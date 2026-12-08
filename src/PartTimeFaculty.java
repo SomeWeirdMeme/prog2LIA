@@ -44,7 +44,6 @@ public class PartTimeFaculty extends FacultyMember {
 
     @Override
     public int getMaximumTeachingHours() {
-        // Change this number to change the limit.
         return 9;
     }
 

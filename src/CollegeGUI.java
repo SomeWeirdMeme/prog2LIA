@@ -249,8 +249,6 @@ public class CollegeGUI extends JFrame {
         status.setText("Error: " + ex.getMessage());
     }
 
-    // Ideas: an Add Faculty row (ID, name, Full or Part, department) that calls a method in the system,
-    // or a button that shows the workload report for the semester typed in.
 
     /** Loads courses first and then assignments, because assignments need the courses. */
     private String loadAll() {

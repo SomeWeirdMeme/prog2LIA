@@ -95,10 +95,6 @@ public class CollegeCourseSystem {
 
     // ---------- assignments ----------
 
-    // Places to look if there is a bug here or in getAssignedHours:
-    // - the limit check should use > and not >=, and the course hours check should use > too
-    // - the semester must be part of the hours total and the duplicate check
-    // - every check must come before the last line that adds the assignment
 
     /** Gives a teacher a course. All the checks happen before anything is added. */
     public boolean assignFaculty(FacultyMember faculty, Course course, int hours, String semester) {
@@ -122,10 +118,6 @@ public class CollegeCourseSystem {
             throw new InvalidTeachingAssignmentException(faculty.getName() + " is already assigned to "
                     + course.getCourseCode() + " in " + semester.trim() + ".");
         }
-        // Extra rules could go here, before anything is added:
-        // - at most 3 courses a semester: count this teacher's assignments and give an error at 3
-        // - same department only: compare faculty.getDepartment() with course.getDepartment()
-        // - course hour limit: add up the hours for this course and semester and give an error if over its weekly hours
         TeachingEligible eligible = faculty;
         int currentHours = getAssignedHours(faculty, semester);
         if (currentHours + hours > eligible.getMaximumTeachingHours()) {
@@ -374,15 +366,4 @@ public class CollegeCourseSystem {
         }
         return value;
     }
-
-    // Other ideas for this class:
-    // - addFaculty(id, name, type, department): check the ID is new, then make a full or part time teacher
-    // - updateAssignmentHours: remove the old one, assign again, and put the old one back if it fails
-    // - removeFaculty: do not allow it while the teacher still has assignments, then use removeEmployee
-    // - removeAssignmentsForSemester: loop from the end so no items get skipped
-    // - report of courses with no teacher, courses by department, teachers sorted by free hours
-    // - suggestFaculty(courseCode, semester): teachers with enough free hours (limit minus getAssignedHours)
-    //   who are not already on the course
-    // - recursive totalCapacity(index), built the same way as displayCourses
-    // - history: add a line to an ArrayList<String> after each add or remove
 }
