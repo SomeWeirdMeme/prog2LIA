@@ -10,6 +10,7 @@ public class CollegeCourseSystem {
     private final ArrayList<Course> courses = new ArrayList<>();
     private final ArrayList<TeachingAssignment> assignments = new ArrayList<>();
 
+    /** Creates the system. It needs the employee list so it can find teachers by ID. */
     public CollegeCourseSystem(CollegeEmployeeSystem employeeSystem) {
         this.employeeSystem = employeeSystem;
     }
@@ -43,6 +44,7 @@ public class CollegeCourseSystem {
         return addCourse(course);
     }
 
+    /** Finds a course by its code. Capital letters do not matter. Returns null if there is none. */
     public Course findCourse(String code) {
         if (code == null) {
             return null;
@@ -70,6 +72,7 @@ public class CollegeCourseSystem {
         return courses.remove(course);
     }
 
+    /** Gives back a copy of the course list. */
     public ArrayList<Course> getCourses() {
         return new ArrayList<>(courses);
     }
@@ -82,6 +85,7 @@ public class CollegeCourseSystem {
         return displayCourses(0);
     }
 
+    /** Helper for the recursive list. It adds one course, then calls itself for the next one. */
     private String displayCourses(int index) {
         if (index >= courses.size()) {
             return "";
@@ -148,6 +152,7 @@ public class CollegeCourseSystem {
         return assignFaculty(faculty, course, hours, semester);
     }
 
+    /** Removes one assignment. Gives an error if there is no matching one. */
     public boolean removeAssignment(String employeeId, String courseCode, String semester) {
         FacultyMember faculty = findFaculty(employeeId);
         Course course = findCourse(courseCode);
@@ -160,6 +165,7 @@ public class CollegeCourseSystem {
         throw new InvalidTeachingAssignmentException("No matching assignment to remove.");
     }
 
+    /** Adds up the hours a teacher already has in one semester. */
     public int getAssignedHours(FacultyMember faculty, String semester) {
         int total = 0;
         for (TeachingAssignment assignment : assignments) {
@@ -171,6 +177,7 @@ public class CollegeCourseSystem {
         return total;
     }
 
+    /** Gives back a copy of the assignment list. */
     public ArrayList<TeachingAssignment> getAssignments() {
         return new ArrayList<>(assignments);
     }
@@ -195,6 +202,7 @@ public class CollegeCourseSystem {
         return (FacultyMember) employee;
     }
 
+    /** Looks for an assignment with this teacher, course and semester. Returns null if there is none. */
     private TeachingAssignment findAssignment(FacultyMember faculty, Course course, String semester) {
         for (TeachingAssignment a : assignments) {
             if (a.getFaculty().equals(faculty) && a.getCourse() == course
@@ -218,6 +226,7 @@ public class CollegeCourseSystem {
         return sb.toString();
     }
 
+    /** Lists the courses one teacher is assigned to. */
     public String displayCoursesForFaculty(String employeeId) {
         FacultyMember faculty = findFaculty(employeeId);
         StringBuilder sb = new StringBuilder("Courses for " + faculty.getName() + ":\n");
@@ -233,6 +242,7 @@ public class CollegeCourseSystem {
         return any ? sb.toString() : sb + "  (none)\n";
     }
 
+    /** Lists the teachers assigned to one course. */
     public String displayFacultyForCourse(String courseCode) {
         Course course = findCourse(courseCode);
         if (course == null) {
@@ -278,6 +288,7 @@ public class CollegeCourseSystem {
         return sb.toString();
     }
 
+    /** Workload report for one semester: courses, hours used, the maximum and hours left for each teacher. */
     public String generateFacultyWorkloadReport(String semester) {
         StringBuilder sb = new StringBuilder("=== FACULTY WORKLOAD REPORT - " + semester + " ===\n");
         ArrayList<Employee> sorted = new ArrayList<>(employeeSystem.getEmployees());
@@ -303,6 +314,7 @@ public class CollegeCourseSystem {
         return sb.toString();
     }
 
+    /** Shows each course and the teachers assigned to it. */
     public String generateCourseAssignmentReport() {
         StringBuilder sb = new StringBuilder("=== COURSE ASSIGNMENT REPORT ===\n");
         for (Course c : courses) {
@@ -320,6 +332,7 @@ public class CollegeCourseSystem {
         return sb.toString();
     }
 
+    /** Shows how many courses each department has and how many teaching hours are assigned. */
     public String generateDepartmentSummary() {
         ArrayList<String> departments = new ArrayList<>();
         for (Course c : courses) {
@@ -348,6 +361,7 @@ public class CollegeCourseSystem {
         return sb.toString();
     }
 
+    /** Turns text into a whole number and checks it is more than 0. */
     private int parsePositive(String text, String label) {
         int value;
         try {

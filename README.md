@@ -38,9 +38,9 @@ To check saving, press Save, close the window, run it again, and see that your c
 
 ## Running the tests
 
-Right click the test file and choose Run. There are twelve tests covering the course rules, the assignment rules and limits, the reports, the recursive course list, and saving and loading, including broken lines and a missing file. All twelve should pass.
+Right click the test file and choose Run. There are 27 tests covering the course rules, the assignment rules and limits, the reports, the recursive course list, the old Assignment 3 employee features (sorting, equals, bonus), and saving and loading, including broken lines, extra columns and a missing file. All of them should pass.
 
-There is also a file called Main that runs a short console demo of the same things without opening the window. It prints what was accepted and what was turned down and why.
+There is also a file called Main that runs a short console demo without opening the window. It shows the Assignment 3 employee features still working, then the course rules, the assignment rules, the recursive list and the three reports. It prints what was accepted and what was turned down and why.
 
 ## About the saved files
 

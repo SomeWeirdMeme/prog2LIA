@@ -2,6 +2,7 @@ import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
+import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
@@ -35,6 +36,7 @@ public class CollegeGUI extends JFrame {
     private final JTextArea output = new JTextArea(18, 60);
     private final JLabel status = new JLabel("Ready.");
 
+    /** Sets up the window. */
     public CollegeGUI(CollegeCourseSystem system) {
         super("College Course & Workload Management");
         this.system = system;
@@ -44,9 +46,10 @@ public class CollegeGUI extends JFrame {
         setLocationRelativeTo(null);
     }
 
+    /** Builds the panels, boxes and buttons and connects each button to an action. */
     private void buildLayout() {
         JPanel coursePanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        coursePanel.add(new JLabel("Course:"));
+        coursePanel.add(new JLabel("Type"));
         coursePanel.add(typeBox);
         coursePanel.add(new JLabel("Code"));
         coursePanel.add(codeField);
@@ -68,7 +71,6 @@ public class CollegeGUI extends JFrame {
         coursePanel.add(listCourses);
 
         JPanel assignPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        assignPanel.add(new JLabel("Assignment:"));
         assignPanel.add(new JLabel("Faculty ID (like E101)"));
         assignPanel.add(empIdField);
         assignPanel.add(new JLabel("Course code"));
@@ -86,7 +88,10 @@ public class CollegeGUI extends JFrame {
         assignPanel.add(facultyCourses);
         assignPanel.add(courseFaculty);
 
+        coursePanel.setBorder(BorderFactory.createTitledBorder("Courses"));
+        assignPanel.setBorder(BorderFactory.createTitledBorder("Teaching assignments"));
         JPanel reportPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        reportPanel.setBorder(BorderFactory.createTitledBorder("Reports and files"));
         JButton listFaculty = new JButton("List Faculty");
         JButton workload = new JButton("Workload Report");
         JButton courseReport = new JButton("Course Report");
@@ -193,11 +198,12 @@ public class CollegeGUI extends JFrame {
     private void run(Action action) {
         try {
             status.setText(action.perform());
-        } catch (InvalidCourseException | InvalidTeachingAssignmentException ex) {
+        } catch (RuntimeException ex) {
             status.setText("Error: " + ex.getMessage());
         }
     }
 
+    /** Starts the program: loads the files, then opens the window. */
     public static void main(String[] args) {
         CollegeCourseSystem system = new CollegeCourseSystem(Main.createSampleEmployees());
         SwingUtilities.invokeLater(() -> {

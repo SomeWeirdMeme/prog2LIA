@@ -5,6 +5,7 @@ public class TeachingAssignment {
     private final int weeklyHours;
     private final String semester;
 
+    /** Checks the teacher, course, hours and semester, then creates the assignment. */
     public TeachingAssignment(FacultyMember faculty, Course course, int weeklyHours, String semester) {
         if (faculty == null || course == null) {
             throw new InvalidTeachingAssignmentException("Faculty member and course are required.");

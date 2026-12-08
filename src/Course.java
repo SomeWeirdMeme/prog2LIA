@@ -6,6 +6,7 @@ public abstract class Course {
     private final int weeklyHours;
     private final int capacity;
 
+    /** Checks the information, then sets up the course. Gives an error if something is missing or not more than 0. */
     public Course(String courseCode, String title, String department, int weeklyHours, int capacity) {
         if (isBlank(courseCode) || isBlank(title) || isBlank(department)) {
             throw new InvalidCourseException("Course code, title and department are required.");
@@ -23,10 +24,12 @@ public abstract class Course {
         this.capacity = capacity;
     }
 
+    /** True if the text is null or only spaces. */
     private static boolean isBlank(String text) {
         return text == null || text.trim().isEmpty();
     }
 
+    /** Each kind of course says what it is, Lecture or Lab. */
     public abstract String getCourseType();
 
     public String getCourseCode() {

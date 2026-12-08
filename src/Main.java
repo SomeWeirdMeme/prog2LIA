@@ -11,6 +11,26 @@ public class Main {
         return employees;
     }
 
+    /** Shows that the Assignment 3 employee features still work. */
+    private static void showEmployeeFeatures() {
+        CollegeEmployeeSystem employees = createSampleEmployees();
+        System.out.println("Payroll total (recursive): " + employees.calculateTotalPayrollRecursive());
+        employees.sortByPay();
+        System.out.print("Highest pay first:");
+        for (Employee e : employees.getEmployees()) {
+            System.out.print(" " + e.getName() + " (" + e.calculatePay() + ")");
+        }
+        employees.sortNatural();
+        System.out.print("\nSorted by ID:      ");
+        for (Employee e : employees.getEmployees()) {
+            System.out.print(" " + e.getEmployeeId());
+        }
+        System.out.println("\nLookup E102: " + employees.getEmployeeById("E102").getName());
+        System.out.println("Add a second E101: " + employees.addEmployee(
+                new FullTimeFaculty("E101", "Copy", 1, "X", "None", 0)) + " (duplicates are refused)");
+        System.out.println("People who can get a bonus: " + employees.getBonusEligible().size());
+    }
+
     private static void attempt(String label, Runnable action) {
         try {
             action.run();
@@ -28,6 +48,9 @@ public class Main {
         System.out.println(files.loadAssignments(system, "assignments.csv"));
         System.out.println(files.loadCourses(system, "courses.csv") + "  (second load, nothing new)");
         System.out.println(files.loadCourses(system, "missing.csv"));
+
+        System.out.println("\n--- Assignment 3 features still work ---");
+        showEmployeeFeatures();
 
         System.out.println("\n--- Course rules ---");
         attempt("add duplicate course", () -> system.addCourse("LAB", "420-PR2-RE", "Dup", "CST", "2", "20"));

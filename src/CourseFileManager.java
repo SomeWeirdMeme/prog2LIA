@@ -14,6 +14,7 @@ import java.util.Scanner;
 public class CourseFileManager {
     private static final int MAX_REASONS_SHOWN = 8;
 
+    /** Saves all the courses to a CSV file. */
     public String saveCourses(CollegeCourseSystem system, String path) {
         try (BufferedWriter out = new BufferedWriter(new FileWriter(path))) {
             out.write("type,code,title,department,hours,capacity");
@@ -29,6 +30,7 @@ public class CourseFileManager {
         }
     }
 
+    /** Saves all the assignments to a CSV file. Only the employee ID is saved, not the whole employee. */
     public String saveAssignments(CollegeCourseSystem system, String path) {
         try (BufferedWriter out = new BufferedWriter(new FileWriter(path))) {
             out.write("employeeId,courseCode,hours,semester");
@@ -110,6 +112,7 @@ public class CourseFileManager {
         return summary("Assignments", path, loaded, already, problems);
     }
 
+    /** Builds the message shown after a file is loaded. */
     private String summary(String label, String path, int loaded, int already, ArrayList<String> problems) {
         StringBuilder sb = new StringBuilder(label + " from " + path + ": loaded " + loaded
                 + ", already there " + already + ", bad lines " + problems.size());
