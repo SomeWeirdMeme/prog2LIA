@@ -175,6 +175,14 @@ public class CollegeCourseSystem {
         return new ArrayList<>(assignments);
     }
 
+    /** True if this exact teacher, course and semester is already assigned. Never throws. */
+    public boolean isAlreadyAssigned(String employeeId, String courseCode, String semester) {
+        Employee employee = employeeSystem.getEmployeeById(employeeId == null ? "" : employeeId.trim());
+        Course course = findCourse(courseCode);
+        return employee instanceof FacultyMember && course != null && semester != null
+                && findAssignment((FacultyMember) employee, course, semester) != null;
+    }
+
     /** Looks an employee up by ID and makes sure it is faculty. */
     private FacultyMember findFaculty(String employeeId) {
         Employee employee = employeeSystem.getEmployeeById(employeeId == null ? "" : employeeId.trim());

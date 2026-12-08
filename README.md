@@ -24,15 +24,15 @@ Choose Open, pick the prog2LIA folder, and let it load. Right click the src fold
 
 ## Trying it out in the Swing window
 
-Run the file called CollegeGUI. A window opens, and the line at the very bottom tells you what happened when it loaded the saved files. With the sample data that should say three courses and two assignments came in.
+Run the file called CollegeGUI. A window opens, and the big text area shows what happened when it loaded the saved files, followed by the list of faculty. With the sample data it should say three courses and two assignments came in.
 
 The top of the window has three rows of controls. The first row is for courses. Pick Lecture or Lab, fill in the code, title, department, weekly hours and capacity, and press Add Course. The big text area in the middle shows results and the line at the bottom shows a short message, either a confirmation or the reason something was refused. The same row has buttons to remove a course, search by code and list all courses.
 
-The second row is for teaching. Type an employee ID such as E001 for Alice, a course code, the hours and the term, then press Assign. Remove Assignment undoes it. The other two buttons show every course for the employee in the box, or every teacher for the course in the box.
+The second row is for teaching. Type an employee ID such as E101 for Alice, a course code, the hours and the term, then press Assign. Remove Assignment undoes it. The other two buttons show every course for the employee in the box, or every teacher for the course in the box.
 
 The third row has the three reports, the course list shown again, and the Save and Load buttons.
 
-A good way to see it all working is to try the things that should fail. Add a course whose code already exists. Add one with zero hours. Assign E002, who is part-time, enough hours to go over nine and watch it get refused. Try assigning E003, who is a manager, and see that it isn't allowed. Try removing a course that has a teacher on it. Then remove the teacher and try again. Then open the workload report and check that the numbers match what you did.
+A good way to see it all working is to try the things that should fail. Add a course whose code already exists. Add one with zero hours. Assign E102, who is part-time, enough hours to go over nine and watch it get refused. Try assigning E103, who is a manager, and see that it isn't allowed. Try removing a course that has a teacher on it. Then remove the teacher and try again. Then open the workload report and check that the numbers match what you did.
 
 To check saving, press Save, close the window, run it again, and see that your changes are still there.
 
@@ -44,10 +44,10 @@ There is also a file called Main that runs a short console demo of the same thin
 
 ## About the saved files
 
-Courses and assignments are saved in two simple text files in the data folder, one record per line with the parts separated by commas. A line starting with a hash mark is a comment and is ignored, and so are blank lines. Assignments only store the employee's ID, and the program finds the real teacher in the employee list when it loads. That is why courses are always loaded first.
+Courses and assignments are saved in two simple CSV files, courses.csv and assignments.csv, which sit in the main project folder next to the src folder. Each record is one line with the parts separated by commas. The first line is a header row. A header row, blank lines, lines starting with a hash mark, and any extra columns after the ones the program needs are all ignored. Assignments only store the employee's ID, and the program finds the real teacher in the employee list when it loads. That is why courses are always loaded first.
 
-If a line is broken, it gets skipped and loading carries on with the rest. That covers a wrong number of parts, hours that aren't a number, an unknown course or employee, an employee who isn't faculty, a duplicate, or anything that breaks a rule. The loading message tells you how many lines were loaded and how many were skipped. If a file is missing, the program says so and starts empty instead of crashing.
+If a line is broken, it gets skipped and loading carries on with the rest. That covers a wrong number of parts, hours that aren't a number, an unknown course or employee, an employee who isn't faculty, a duplicate, or anything that breaks a rule. The loading message tells you how many lines were loaded, how many were already there, and how many were bad, and it gives the line number and the reason for each bad one. Pressing Load Data a second time will say everything is already there, which is normal. If a file is missing, the program says so and starts empty instead of crashing.
 
 ## What's in the folder
 
-The src folder has the code, test has the unit tests, and data has the two sample files. The design folder has the class diagram, our Assignment 3 diagram for comparison, and the pseudocode for assigning a teacher and loading assignments. The contribution statement is in its own file.
+The src folder has the code, test has the unit tests, and the two sample CSV files are in the main folder. The design folder has the class diagram, our Assignment 3 diagram for comparison, and the pseudocode for assigning a teacher and loading assignments. The contribution statement is in its own file.

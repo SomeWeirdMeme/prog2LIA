@@ -14,8 +14,8 @@ import javax.swing.SwingUtilities;
 
 /** Swing window. Listeners only collect input, call CollegeCourseSystem, and show the result. */
 public class CollegeGUI extends JFrame {
-    private static final String COURSE_FILE = "data/courses.txt";
-    private static final String ASSIGNMENT_FILE = "data/assignments.txt";
+    private static final String COURSE_FILE = "courses.csv";
+    private static final String ASSIGNMENT_FILE = "assignments.csv";
 
     private final CollegeCourseSystem system;
     private final CourseFileManager files = new CourseFileManager();
@@ -69,7 +69,7 @@ public class CollegeGUI extends JFrame {
 
         JPanel assignPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
         assignPanel.add(new JLabel("Assignment:"));
-        assignPanel.add(new JLabel("Faculty ID (like E001)"));
+        assignPanel.add(new JLabel("Faculty ID (like E101)"));
         assignPanel.add(empIdField);
         assignPanel.add(new JLabel("Course code"));
         assignPanel.add(asgCodeField);
@@ -171,7 +171,10 @@ public class CollegeGUI extends JFrame {
         }));
         save.addActionListener(e -> run(() ->
                 files.saveCourses(system, COURSE_FILE) + " | " + files.saveAssignments(system, ASSIGNMENT_FILE)));
-        load.addActionListener(e -> run(() -> loadAll()));
+        load.addActionListener(e -> run(() -> {
+            output.setText(loadAll());
+            return "Load finished. Details are in the text area.";
+        }));
     }
 
     // Ideas: an Add Faculty row (ID, name, Full or Part, department) that calls a system method,
@@ -179,7 +182,7 @@ public class CollegeGUI extends JFrame {
 
     /** Loads courses first, then assignments, as the file format requires. */
     private String loadAll() {
-        return files.loadCourses(system, COURSE_FILE) + " " + files.loadAssignments(system, ASSIGNMENT_FILE);
+        return files.loadCourses(system, COURSE_FILE) + "\n" + files.loadAssignments(system, ASSIGNMENT_FILE) + "\n";
     }
 
     private interface Action {
@@ -199,8 +202,9 @@ public class CollegeGUI extends JFrame {
         CollegeCourseSystem system = new CollegeCourseSystem(Main.createSampleEmployees());
         SwingUtilities.invokeLater(() -> {
             CollegeGUI gui = new CollegeGUI(system);
-            gui.status.setText(gui.loadAll());
-            gui.output.setText(system.displayFaculty());
+            String loaded = gui.loadAll();
+            gui.status.setText("Started. Load details are in the text area.");
+            gui.output.setText(loaded + "\n" + system.displayFaculty());
             gui.setVisible(true);
         });
     }
