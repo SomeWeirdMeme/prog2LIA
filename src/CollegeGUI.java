@@ -11,7 +11,6 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
-import javax.swing.SwingUtilities;
 
 /** The window. The buttons only read the boxes, call CollegeCourseSystem, and show the result. */
 public class CollegeGUI extends JFrame {
@@ -119,67 +118,135 @@ public class CollegeGUI extends JFrame {
         add(new JScrollPane(output), BorderLayout.CENTER);
         add(status, BorderLayout.SOUTH);
 
-        addCourse.addActionListener(e -> run(() -> {
+        addCourse.addActionListener(e -> addCourseClicked());
+        removeCourse.addActionListener(e -> removeCourseClicked());
+        searchCourse.addActionListener(e -> searchCourseClicked());
+        listCourses.addActionListener(e -> listCoursesClicked());
+        assign.addActionListener(e -> assignClicked());
+        unassign.addActionListener(e -> unassignClicked());
+        facultyCourses.addActionListener(e -> facultyCoursesClicked());
+        courseFaculty.addActionListener(e -> courseFacultyClicked());
+        listFaculty.addActionListener(e -> listFacultyClicked());
+        workload.addActionListener(e -> workloadClicked());
+        courseReport.addActionListener(e -> courseReportClicked());
+        deptSummary.addActionListener(e -> deptSummaryClicked());
+        recursive.addActionListener(e -> listCoursesClicked());
+        save.addActionListener(e -> saveClicked());
+        load.addActionListener(e -> loadClicked());
+    }
+
+    // ---------- button actions ----------
+    // Each one reads the boxes, calls CollegeCourseSystem, and shows the answer or the error.
+
+    private void addCourseClicked() {
+        try {
             system.addCourse((String) typeBox.getSelectedItem(), codeField.getText(), titleField.getText(),
                     deptField.getText(), hoursField.getText(), capacityField.getText());
-            return "Course " + codeField.getText().trim() + " added.";
-        }));
-        removeCourse.addActionListener(e -> run(() ->
-                system.removeCourse(codeField.getText()) ? "Course removed." : "No such course."));
-        searchCourse.addActionListener(e -> run(() -> {
-            Course c = system.findCourse(codeField.getText());
-            if (c != null) {
-                output.setText(c + "\n");
+            status.setText("Course " + codeField.getText().trim() + " added.");
+        } catch (RuntimeException ex) {
+            showError(ex);
+        }
+    }
+
+    private void removeCourseClicked() {
+        try {
+            if (system.removeCourse(codeField.getText())) {
+                status.setText("Course removed.");
+            } else {
+                status.setText("No such course.");
             }
-            return c != null ? "Course found." : "No such course.";
-        }));
-        listCourses.addActionListener(e -> run(() -> {
-            output.setText(system.displayCourses());
-            return "Course list shown.";
-        }));
-        assign.addActionListener(e -> run(() -> {
+        } catch (RuntimeException ex) {
+            showError(ex);
+        }
+    }
+
+    private void searchCourseClicked() {
+        Course c = system.findCourse(codeField.getText());
+        if (c == null) {
+            status.setText("No such course.");
+        } else {
+            output.setText(c + "\n");
+            status.setText("Course found.");
+        }
+    }
+
+    private void listCoursesClicked() {
+        output.setText(system.displayCourses());
+        status.setText("Course list shown.");
+    }
+
+    private void assignClicked() {
+        try {
             system.assignFaculty(empIdField.getText(), asgCodeField.getText(),
                     asgHoursField.getText(), semesterField.getText());
-            return "Assigned " + empIdField.getText().trim() + " to " + asgCodeField.getText().trim() + ".";
-        }));
-        unassign.addActionListener(e -> run(() -> {
+            status.setText("Assigned " + empIdField.getText().trim() + " to " + asgCodeField.getText().trim() + ".");
+        } catch (RuntimeException ex) {
+            showError(ex);
+        }
+    }
+
+    private void unassignClicked() {
+        try {
             system.removeAssignment(empIdField.getText(), asgCodeField.getText(), semesterField.getText());
-            return "Assignment removed.";
-        }));
-        facultyCourses.addActionListener(e -> run(() -> {
+            status.setText("Assignment removed.");
+        } catch (RuntimeException ex) {
+            showError(ex);
+        }
+    }
+
+    private void facultyCoursesClicked() {
+        try {
             output.setText(system.displayCoursesForFaculty(empIdField.getText()));
-            return "Shown.";
-        }));
-        courseFaculty.addActionListener(e -> run(() -> {
+            status.setText("Courses shown.");
+        } catch (RuntimeException ex) {
+            showError(ex);
+        }
+    }
+
+    private void courseFacultyClicked() {
+        try {
             output.setText(system.displayFacultyForCourse(asgCodeField.getText()));
-            return "Shown.";
-        }));
-        listFaculty.addActionListener(e -> run(() -> {
-            output.setText(system.displayFaculty());
-            return "Faculty list shown.";
-        }));
-        workload.addActionListener(e -> run(() -> {
-            output.setText(system.generateFacultyWorkloadReport());
-            return "Workload report shown.";
-        }));
-        courseReport.addActionListener(e -> run(() -> {
-            output.setText(system.generateCourseAssignmentReport());
-            return "Course report shown.";
-        }));
-        deptSummary.addActionListener(e -> run(() -> {
-            output.setText(system.generateDepartmentSummary());
-            return "Department summary shown.";
-        }));
-        recursive.addActionListener(e -> run(() -> {
-            output.setText(system.displayCourses());
-            return "Recursive display shown.";
-        }));
-        save.addActionListener(e -> run(() ->
-                files.saveCourses(system, COURSE_FILE) + " | " + files.saveAssignments(system, ASSIGNMENT_FILE)));
-        load.addActionListener(e -> run(() -> {
-            output.setText(loadAll());
-            return "Load finished. Details are in the text area.";
-        }));
+            status.setText("Faculty shown.");
+        } catch (RuntimeException ex) {
+            showError(ex);
+        }
+    }
+
+    private void listFacultyClicked() {
+        output.setText(system.displayFaculty());
+        status.setText("Faculty list shown.");
+    }
+
+    private void workloadClicked() {
+        output.setText(system.generateFacultyWorkloadReport());
+        status.setText("Workload report shown.");
+    }
+
+    private void courseReportClicked() {
+        output.setText(system.generateCourseAssignmentReport());
+        status.setText("Course report shown.");
+    }
+
+    private void deptSummaryClicked() {
+        output.setText(system.generateDepartmentSummary());
+        status.setText("Department summary shown.");
+    }
+
+    private void saveClicked() {
+        String courseMessage = files.saveCourses(system, COURSE_FILE);
+        String assignmentMessage = files.saveAssignments(system, ASSIGNMENT_FILE);
+        output.setText(courseMessage + "\n" + assignmentMessage + "\n");
+        status.setText("Save finished.");
+    }
+
+    private void loadClicked() {
+        output.setText(loadAll());
+        status.setText("Load finished. Details are in the text area.");
+    }
+
+    /** Shows the message from a broken rule in the status line. */
+    private void showError(RuntimeException ex) {
+        status.setText("Error: " + ex.getMessage());
     }
 
     // Ideas: an Add Faculty row (ID, name, Full or Part, department) that calls a method in the system,
@@ -190,28 +257,13 @@ public class CollegeGUI extends JFrame {
         return files.loadCourses(system, COURSE_FILE) + "\n" + files.loadAssignments(system, ASSIGNMENT_FILE) + "\n";
     }
 
-    private interface Action {
-        String perform();
-    }
-
-    /** Runs one action and shows its message, or the error if a rule was broken. */
-    private void run(Action action) {
-        try {
-            status.setText(action.perform());
-        } catch (RuntimeException ex) {
-            status.setText("Error: " + ex.getMessage());
-        }
-    }
-
     /** Starts the program: loads the files, then opens the window. */
     public static void main(String[] args) {
         CollegeCourseSystem system = new CollegeCourseSystem(Main.createSampleEmployees());
-        SwingUtilities.invokeLater(() -> {
-            CollegeGUI gui = new CollegeGUI(system);
-            String loaded = gui.loadAll();
-            gui.status.setText("Started. Load details are in the text area.");
-            gui.output.setText(loaded + "\n" + system.displayFaculty());
-            gui.setVisible(true);
-        });
+        CollegeGUI gui = new CollegeGUI(system);
+        String loaded = gui.loadAll();
+        gui.status.setText("Started. Load details are in the text area.");
+        gui.output.setText(loaded + "\n" + system.displayFaculty());
+        gui.setVisible(true);
     }
 }

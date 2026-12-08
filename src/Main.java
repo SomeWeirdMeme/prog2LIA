@@ -31,11 +31,34 @@ public class Main {
         System.out.println("People who can get a bonus: " + employees.getBonusEligible().size());
     }
 
-    private static void attempt(String label, Runnable action) {
+    /** Tries to add a course and prints whether it worked or why it was refused. */
+    private static void tryAddCourse(CollegeCourseSystem system, String label, String type, String code,
+                                     String title, String department, String hours, String capacity) {
         try {
-            action.run();
+            system.addCourse(type, code, title, department, hours, capacity);
             System.out.println("OK:       " + label);
-        } catch (InvalidCourseException | InvalidTeachingAssignmentException e) {
+        } catch (InvalidCourseException e) {
+            System.out.println("REJECTED: " + label + " -> " + e.getMessage());
+        }
+    }
+
+    /** Tries to remove a course and prints whether it worked or why it was refused. */
+    private static void tryRemoveCourse(CollegeCourseSystem system, String label, String code) {
+        try {
+            system.removeCourse(code);
+            System.out.println("OK:       " + label);
+        } catch (InvalidCourseException e) {
+            System.out.println("REJECTED: " + label + " -> " + e.getMessage());
+        }
+    }
+
+    /** Tries to assign a teacher and prints whether it worked or why it was refused. */
+    private static void tryAssign(CollegeCourseSystem system, String label, String employeeId, String code,
+                                  String hours, String semester) {
+        try {
+            system.assignFaculty(employeeId, code, hours, semester);
+            System.out.println("OK:       " + label);
+        } catch (InvalidTeachingAssignmentException e) {
             System.out.println("REJECTED: " + label + " -> " + e.getMessage());
         }
     }
@@ -53,22 +76,20 @@ public class Main {
         showEmployeeFeatures();
 
         System.out.println("\n--- Course rules ---");
-        attempt("add duplicate course", () -> system.addCourse("LAB", "420-PR2-RE", "Dup", "CST", "2", "20"));
-        attempt("add course with 0 hours", () -> system.addCourse("LAB", "X-1", "Bad", "CST", "0", "20"));
-        attempt("add course with text capacity", () -> system.addCourse("LAB", "X-2", "Bad", "CST", "2", "lots"));
-        attempt("add valid lab", () -> system.addCourse("LAB", "420-DB3-RE", "Database Lab", "CST", "4", "20"));
-        attempt("remove assigned course", () -> system.removeCourse("420-SN1-RE"));
+        tryAddCourse(system, "add duplicate course", "LAB", "420-PR2-RE", "Dup", "CST", "2", "20");
+        tryAddCourse(system, "add course with 0 hours", "LAB", "X-1", "Bad", "CST", "0", "20");
+        tryAddCourse(system, "add course with text capacity", "LAB", "X-2", "Bad", "CST", "2", "lots");
+        tryAddCourse(system, "add valid lab", "LAB", "420-DB3-RE", "Database Lab", "CST", "4", "20");
+        tryRemoveCourse(system, "remove assigned course", "420-SN1-RE");
 
         System.out.println("\n--- Assignment rules (Fall 2026) ---");
-        attempt("Alice -> 420-PR2-RE 2h", () -> system.assignFaculty("E101", "420-PR2-RE", "2", "Fall 2026"));
-        attempt("Alice -> 420-PR2-RE again", () -> system.assignFaculty("E101", "420-PR2-RE", "1", "Fall 2026"));
-        attempt("Alice -> 420-PR2-RE in Winter 2027", () -> system.assignFaculty("E101", "420-PR2-RE", "2", "Winter 2027"));
-        attempt("Alice 5h on a 4h course", () -> system.assignFaculty("E101", "201-NYA-05", "5", "Fall 2026"));
-        attempt("Bob (not faculty)", () -> system.assignFaculty("E103", "420-DB3-RE", "2", "Fall 2026"));
-        attempt("John exceeds 9h limit", () -> {
-            system.assignFaculty("E102", "201-NYA-05", "4", "Fall 2026");
-            system.assignFaculty("E102", "420-DB3-RE", "4", "Fall 2026");
-        });
+        tryAssign(system, "Alice -> 420-PR2-RE 2h", "E101", "420-PR2-RE", "2", "Fall 2026");
+        tryAssign(system, "Alice -> 420-PR2-RE again", "E101", "420-PR2-RE", "1", "Fall 2026");
+        tryAssign(system, "Alice -> 420-PR2-RE in Winter 2027", "E101", "420-PR2-RE", "2", "Winter 2027");
+        tryAssign(system, "Alice 5h on a 4h course", "E101", "201-NYA-05", "5", "Fall 2026");
+        tryAssign(system, "Bob (not faculty)", "E103", "420-DB3-RE", "2", "Fall 2026");
+        tryAssign(system, "John 4h on Calculus", "E102", "201-NYA-05", "4", "Fall 2026");
+        tryAssign(system, "John 4h more (goes over his 9h limit)", "E102", "420-DB3-RE", "4", "Fall 2026");
 
         System.out.println("\n--- Recursive display ---");
         System.out.print(system.displayCourses());
