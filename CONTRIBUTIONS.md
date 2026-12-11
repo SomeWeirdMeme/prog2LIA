@@ -8,7 +8,7 @@
 - Files and the console driver.
 - CourseFileManager, courses.csv, assignments.csv and Main.
 
-## Alexandra Di Iorio
+## Alexandra Diiorio
 - Design and the employee base, as well as some of the beginning methods.
 - pseudocode.md, UML_ClassDiagram.png and the Assignment 3 employee classes.
 - Alexandra and Anthony were partners for Assignment 3.
