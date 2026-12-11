@@ -1,6 +1,6 @@
 # College Course and Workload Management System
 
-By Jordan Jay, Megh Patel, Alexandra Diiorio and Anthony O'Sullivan, Programming 2
+By Jordan Jay, Megh Patel, Alexandra Di Iorio and Anthony O'Sullivan, Programming 2
 
 ## What this is
 
